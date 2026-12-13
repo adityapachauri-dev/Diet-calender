@@ -85,7 +85,23 @@
     margin: 0;
     font-weight: 800;
     white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.15s ease, opacity 0.2s ease;
   }
+  .brand h1:active {
+    transform: scale(0.94);
+    opacity: 0.7;
+  }
+  .brand-flash {
+    animation: pulseBrand 0.45s ease;
+  }
+  @keyframes pulseBrand {
+    0% { opacity: 1; transform: scale(1); }
+    45% { opacity: 0.45; transform: scale(0.95); color: var(--green); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
   .streak-pill {
     background: var(--amber-soft);
     color: var(--amber);
@@ -117,11 +133,6 @@
     padding: 0;
   }
   .icon-btn:active { transform: scale(0.92); }
-  .spin { animation: spinAnim 0.45s ease; }
-  @keyframes spinAnim {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
 
   /* Month Pills */
   .month-scroller {
@@ -499,12 +510,11 @@
 <div class="app-header">
   <div class="header-top">
     <div class="brand">
-      <h1>🥗 2027 Diet</h1>
+      <h1 onclick="refreshApp(this)" title="Tap to Refresh">🥗 2027 Diet</h1>
       <span class="streak-pill" id="streakBadge">🔥 0d</span>
     </div>
     <div class="header-actions">
       <button class="icon-btn" onclick="toggleDrawer('groceryDrawer')" title="Grocery List">🛒</button>
-      <button class="icon-btn" onclick="refreshApp(this)" title="Refresh">🔄</button>
       <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Theme">☀️</button>
       <button class="icon-btn" onclick="toggleDrawer('notifDrawer')" title="Reminders">🔔</button>
       <button class="icon-btn" onclick="toggleDrawer('backupDrawer')" title="Backup">💾</button>
@@ -582,7 +592,7 @@
   const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const YEAR = 2027;
 
-  // Exact Meal Data from PDF (1700-1800 kcal Vegetarian Plan)
+  // Exact Meal Data (1700-1800 kcal Vegetarian Plan)
   const MEAL_PLANS = {
     b: {
       title: "🍳 Meal 1: Oats Protein Bowl",
@@ -681,7 +691,7 @@
     }
   };
 
-  // Base 1-Day Grocery Items from PDF
+  // Base 1-Day Grocery Items
   const BASE_GROCERY = [
     { name: "Oats", qty: 60, unit: "g" },
     { name: "Toned Milk", qty: 250, unit: "ml" },
@@ -724,11 +734,11 @@
     if (navigator.vibrate) navigator.vibrate(15);
   }
 
-  function refreshApp(btn) {
+  function refreshApp(el) {
     vibrate();
-    btn.classList.remove('spin');
-    void btn.offsetWidth;
-    btn.classList.add('spin');
+    el.classList.remove('brand-flash');
+    void el.offsetWidth;
+    el.classList.add('brand-flash');
     data = JSON.parse(localStorage.getItem('dietPro2027')) || {};
     updateStreak();
     renderTabs();
