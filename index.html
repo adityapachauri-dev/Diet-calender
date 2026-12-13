@@ -3,37 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>2027 Diet Pro</title>
+<title>2027 Diet Pro (1750 kcal)</title>
 
 <!-- iOS PWA Meta Tags -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="2027 Diet">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#000000">
 
 <style>
   :root {
-    --bg: #f1f5f9;
+    --bg: #f4f5f7;
     --card: #ffffff;
-    --card-sub: #f8fafc;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
+    --card-sub: #f1f3f5;
+    --text: #09090b;
+    --muted: #71717a;
+    --border: #e4e4e7;
     --green: #10b981;
     --green-soft: rgba(16, 185, 129, 0.14);
     --blue: #0ea5e9;
     --blue-soft: rgba(14, 165, 233, 0.14);
     --amber: #f59e0b;
-    --amber-soft: rgba(245, 158, 11, 0.14);
+    --amber-soft: rgba(245, 158, 11, 0.15);
   }
 
   body.dark {
-    --bg: #090d16;
-    --card: #131b2e;
-    --card-sub: #1a243b;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --border: #1e293b;
+    --bg: #000000;
+    --card: #0e0e11;
+    --card-sub: #18181c;
+    --text: #fafafa;
+    --muted: #a1a1aa;
+    --border: #27272a;
     --green-soft: rgba(16, 185, 129, 0.18);
     --blue-soft: rgba(14, 165, 233, 0.18);
     --amber-soft: rgba(245, 158, 11, 0.18);
@@ -50,63 +50,77 @@
     background: var(--bg);
     color: var(--text);
     padding-top: env(safe-area-inset-top);
-    padding-bottom: calc(30px + env(safe-area-inset-bottom));
-    transition: background 0.25s, color 0.25s;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    transition: background 0.2s, color 0.2s;
   }
 
-  /* Frosted iOS Header */
+  /* Sticky Header */
   .app-header {
     position: sticky;
     top: 0;
-    z-index: 30;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border);
-    padding: 12px 16px;
+    padding: 12px 14px;
   }
-  body.dark .app-header {
-    background: rgba(19, 27, 46, 0.85);
-  }
+  body.dark .app-header { background: rgba(0, 0, 0, 0.88); }
 
   .header-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px;
     margin-bottom: 10px;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    min-width: 0;
   }
   .brand h1 {
-    font-size: 1.15rem;
+    font-size: 1.02rem;
     margin: 0;
     font-weight: 800;
-    letter-spacing: -0.3px;
+    white-space: nowrap;
   }
   .streak-pill {
     background: var(--amber-soft);
     color: var(--amber);
-    font-size: 0.78rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    padding: 4px 9px;
+    padding: 3px 7px;
     border-radius: 20px;
+    white-space: nowrap;
   }
+
   .header-actions {
     display: flex;
-    gap: 6px;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
   }
   .icon-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: var(--card-sub);
     border: 1px solid var(--border);
     color: var(--text);
-    border-radius: 10px;
-    padding: 7px 10px;
-    font-size: 0.82rem;
-    font-weight: 600;
+    border-radius: 9px;
+    font-size: 0.85rem;
     cursor: pointer;
+    padding: 0;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+  .spin { animation: spinAnim 0.45s ease; }
+  @keyframes spinAnim {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
 
   /* Month Pills */
@@ -119,29 +133,29 @@
   .month-scroller::-webkit-scrollbar { display: none; }
   .month-pill {
     flex: 0 0 auto;
-    padding: 6px 14px;
+    padding: 6px 13px;
     border-radius: 20px;
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--muted);
-    font-size: 0.83rem;
+    font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.2s;
   }
   .month-pill.active {
     background: var(--green);
-    color: #fff;
+    color: #000000;
     border-color: var(--green);
+    font-weight: 700;
   }
 
   .container {
-    max-width: 580px;
+    max-width: 540px;
     margin: 0 auto;
     padding: 14px;
   }
 
-  /* Drawer Panels (Reminders & Backup) */
+  /* Drawers */
   .drawer {
     display: none;
     background: var(--card);
@@ -151,14 +165,14 @@
     margin-bottom: 14px;
   }
   .drawer.open { display: block; }
-  .drawer h3 { margin: 0 0 12px 0; font-size: 1rem; }
+  .drawer h3 { margin: 0 0 10px 0; font-size: 0.98rem; }
   .time-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 8px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 0.88rem;
+    font-size: 0.85rem;
   }
   .time-row input[type="time"] {
     background: var(--card-sub);
@@ -173,15 +187,56 @@
     border-radius: 12px;
     border: none;
     font-weight: 700;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     margin-top: 10px;
     cursor: pointer;
   }
-  .btn-green { background: var(--green); color: #fff; }
+  .btn-green { background: var(--green); color: #000; }
   .btn-blue { background: var(--blue-soft); color: var(--blue); }
   .btn-sub { background: var(--card-sub); color: var(--text); border: 1px solid var(--border); }
 
-  /* Monthly Overview + Dot Heatmap */
+  /* Grocery Calculator Controls */
+  .groc-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .groc-btn {
+    padding: 7px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--card-sub);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .groc-btn.active {
+    background: var(--green);
+    color: #000;
+    border-color: var(--green);
+  }
+  .groc-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .groc-item {
+    background: var(--card-sub);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 9px;
+    font-size: 0.76rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .groc-qty { color: var(--green); font-weight: 700; }
+
+  /* Monthly Overview Card */
   .overview-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -193,42 +248,43 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    gap: 10px;
+    margin-bottom: 14px;
   }
-  .overview-top h2 { margin: 0; font-size: 1.2rem; font-weight: 800; }
-  .overview-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .overview-top h2 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+  .overview-sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
   .score-ring {
     background: var(--green-soft);
     color: var(--green);
     font-weight: 800;
-    font-size: 1rem;
-    padding: 8px 14px;
-    border-radius: 14px;
+    font-size: 0.92rem;
+    padding: 8px 12px;
+    border-radius: 12px;
+    flex-shrink: 0;
   }
 
-  /* 31-Day Visual Heatmap Dots */
+  /* 7-Column Heatmap */
   .heatmap {
     display: grid;
-    grid-template-columns: repeat(11, 1fr);
+    grid-template-columns: repeat(7, 1fr);
     gap: 6px;
   }
   .heat-dot {
-    aspect-ratio: 1;
-    border-radius: 6px;
+    height: 30px;
+    border-radius: 8px;
     background: var(--card-sub);
     border: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.65rem;
+    font-size: 0.72rem;
     font-weight: 700;
     color: var(--muted);
     cursor: pointer;
   }
-  .heat-dot.lvl-1 { background: rgba(16, 185, 129, 0.25); color: var(--text); }
+  .heat-dot.lvl-1 { background: rgba(16, 185, 129, 0.22); color: var(--text); }
   .heat-dot.lvl-2 { background: rgba(16, 185, 129, 0.55); color: #fff; }
-  .heat-dot.lvl-3 { background: var(--green); color: #fff; border-color: var(--green); }
-  .heat-dot.cheat { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+  .heat-dot.lvl-3 { background: var(--green); color: #000; border-color: var(--green); }
 
   /* Day Cards */
   .day-card {
@@ -237,12 +293,8 @@
     border-radius: 18px;
     padding: 15px;
     margin-bottom: 12px;
-    transition: transform 0.15s, border-color 0.2s;
   }
-  .day-card.perfect {
-    border-color: var(--green);
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.08);
-  }
+  .day-card.perfect { border-color: var(--green); }
   .day-header {
     display: flex;
     justify-content: space-between;
@@ -250,27 +302,11 @@
     margin-bottom: 12px;
   }
   .date-title { font-weight: 800; font-size: 1rem; }
-  .date-sub { color: var(--muted); font-size: 0.82rem; margin-left: 5px; font-weight: 500; }
-  .day-badges { display: flex; align-items: center; gap: 6px; }
-  .cheat-toggle {
-    font-size: 0.72rem;
-    padding: 4px 8px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card-sub);
-    color: var(--muted);
-    cursor: pointer;
-    font-weight: 600;
-  }
-  .cheat-toggle.active {
-    background: var(--amber-soft);
-    color: var(--amber);
-    border-color: var(--amber);
-  }
+  .date-sub { color: var(--muted); font-size: 0.82rem; margin-left: 6px; font-weight: 500; }
   .status-pill {
     font-size: 0.75rem;
     font-weight: 700;
-    padding: 4px 9px;
+    padding: 4px 10px;
     border-radius: 10px;
     background: var(--card-sub);
     color: var(--muted);
@@ -280,123 +316,233 @@
     color: var(--green);
   }
 
-  /* 8-Glass Interactive Water Bar (8 x 500ml = 4L) */
+  /* Water Section */
   .water-section {
     background: var(--card-sub);
+    border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
+    padding: 11px;
+    margin-bottom: 12px;
   }
   .water-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
-    font-size: 0.82rem;
+    margin-bottom: 9px;
+    font-size: 0.8rem;
     font-weight: 700;
     color: var(--blue);
   }
-  .glasses-row {
+  .glasses-grid {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 5px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
   }
   .glass-slot {
-    height: 28px;
-    border-radius: 7px;
+    height: 31px;
+    border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--card);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.65rem;
+    font-size: 0.74rem;
     font-weight: 700;
     color: var(--muted);
     cursor: pointer;
-    transition: 0.15s;
   }
   .glass-slot.filled {
     background: var(--blue);
     border-color: var(--blue);
-    color: #fff;
+    color: #000000;
   }
 
-  /* 3 Meals Buttons */
+  /* 3 Meals Grid with Recipe Button */
   .meals-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
     margin-bottom: 10px;
   }
-  .meal-tile {
+  .meal-card {
     background: var(--card-sub);
     border: 1px solid var(--border);
     border-radius: 13px;
-    padding: 10px 6px;
+    padding: 9px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     text-align: center;
-    cursor: pointer;
-    transition: 0.15s;
   }
-  .meal-tile.done {
+  .meal-card.done {
     background: var(--green-soft);
     border-color: var(--green);
   }
+  .meal-tap-area {
+    cursor: pointer;
+    padding-bottom: 6px;
+  }
   .meal-emoji { font-size: 1.2rem; display: block; margin-bottom: 2px; }
-  .meal-name { font-size: 0.8rem; font-weight: 700; display: block; }
-  .meal-state { font-size: 0.7rem; color: var(--muted); }
-  .meal-tile.done .meal-state { color: var(--green); font-weight: 700; }
+  .meal-name { font-size: 0.78rem; font-weight: 800; display: block; }
+  .meal-dish { font-size: 0.66rem; color: var(--muted); display: block; margin-top: 2px; line-height: 1.2; }
+  .meal-card.done .meal-dish { color: var(--green); font-weight: 600; }
 
-  /* Optional Weight & Note Footer */
+  .recipe-pill {
+    width: 100%;
+    padding: 4px 0;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .meal-card.done .recipe-pill {
+    border-color: rgba(16, 185, 129, 0.4);
+  }
+
+  /* Weight & Note Inputs */
   .note-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 90px 1fr;
     gap: 8px;
   }
   .mini-input {
+    width: 100%;
     background: var(--card-sub);
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 10px;
-    padding: 7px 10px;
+    padding: 8px 10px;
     font-size: 0.78rem;
     outline: none;
   }
-  .w-input { width: 85px; }
-  .n-input { flex: 1; }
+  .mini-input:focus { border-color: var(--green); }
+
+  /* Bottom Sheet Modal for Meal Details */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%;
+    max-width: 540px;
+    max-height: 84vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    border-radius: 22px 22px 0 0;
+    padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-head h3 { margin: 0; font-size: 1.05rem; }
+  .close-btn {
+    background: var(--card-sub);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sec-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--green);
+    margin: 12px 0 6px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .ing-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .ing-table td {
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ing-table td:last-child {
+    text-align: right;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .method-box {
+    background: var(--card-sub);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    margin-top: 10px;
+    color: var(--muted);
+  }
 </style>
 </head>
-<body>
+<body class="dark">
 
 <div class="app-header">
   <div class="header-top">
     <div class="brand">
-      <h1>🥗 2027 Diet Pro</h1>
-      <span class="streak-pill" id="streakBadge">🔥 0d Streak</span>
+      <h1>🥗 2027 Diet</h1>
+      <span class="streak-pill" id="streakBadge">🔥 0d</span>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
-      <button class="icon-btn" onclick="toggleDrawer('notifDrawer')">🔔</button>
-      <button class="icon-btn" onclick="toggleDrawer('backupDrawer')">💾</button>
+      <button class="icon-btn" onclick="toggleDrawer('groceryDrawer')" title="Grocery List">🛒</button>
+      <button class="icon-btn" onclick="refreshApp(this)" title="Refresh">🔄</button>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Theme">☀️</button>
+      <button class="icon-btn" onclick="toggleDrawer('notifDrawer')" title="Reminders">🔔</button>
+      <button class="icon-btn" onclick="toggleDrawer('backupDrawer')" title="Backup">💾</button>
     </div>
   </div>
   <div class="month-scroller" id="monthTabs"></div>
 </div>
 
 <div class="container">
+  <!-- Smart Grocery Calculator Drawer -->
+  <div class="drawer" id="groceryDrawer">
+    <h3>🛒 Smart Grocery List (1700–1800 kcal Plan)</h3>
+    <div class="groc-tabs">
+      <button class="groc-btn active" onclick="renderGrocery(1, this)">1 Day</button>
+      <button class="groc-btn" onclick="renderGrocery(7, this)">7 Days (Week)</button>
+      <button class="groc-btn" onclick="renderGrocery(30, this)">30 Days (Month)</button>
+    </div>
+    <div class="groc-list" id="groceryGrid"></div>
+    <p style="font-size:0.72rem; color:var(--muted); margin:10px 0 0 0;">
+      *Note: Atta aur Soya chunks ka weight dry (kaccha) measure karein. Oil ~16g/day total.
+    </p>
+  </div>
+
   <!-- Reminders Drawer -->
   <div class="drawer" id="notifDrawer">
-    <h3>⏰ Daily Alerts & iPhone Calendar Sync</h3>
-    <div class="time-row"><span>🍳 Breakfast</span><input type="time" id="t-breakfast" value="09:00" onchange="saveTimes()"></div>
-    <div class="time-row"><span>🍛 Lunch</span><input type="time" id="t-lunch" value="13:30" onchange="saveTimes()"></div>
+    <h3>⏰ Daily Meal & Water Reminders</h3>
+    <div class="time-row"><span>🍳 Breakfast (Oats Bowl)</span><input type="time" id="t-breakfast" value="09:00" onchange="saveTimes()"></div>
+    <div class="time-row"><span>🍛 Lunch (Paneer + 2 Roti)</span><input type="time" id="t-lunch" value="13:30" onchange="saveTimes()"></div>
     <div class="time-row"><span>💧 4L Water Check</span><input type="time" id="t-water" value="17:30" onchange="saveTimes()"></div>
-    <div class="time-row"><span>🥗 Dinner</span><input type="time" id="t-dinner" value="20:00" onchange="saveTimes()"></div>
-    <button class="btn-full btn-green" onclick="enableWebNotifications()">Enable In-App Notifications</button>
+    <div class="time-row"><span>🥗 Dinner (Soya + Curd)</span><input type="time" id="t-dinner" value="20:00" onchange="saveTimes()"></div>
+    <button class="btn-full btn-green" onclick="enableWebNotifications()">Enable In-App Alerts</button>
     <button class="btn-full btn-blue" onclick="downloadIOSCalendar()">📅 Add Daily Alarms to iPhone Calendar (.ics)</button>
   </div>
 
   <!-- Backup / Restore Drawer -->
   <div class="drawer" id="backupDrawer">
     <h3>💾 Backup & Restore 2027 Data</h3>
-    <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px 0;">
+    <p style="font-size:0.78rem; color:var(--muted); margin:0 0 10px 0;">
       Apna poora 2027 diet & weight record file mein save rakhein taaki kabhi data loss na ho.
     </p>
     <button class="btn-full btn-blue" onclick="exportBackup()">⬇️ Download Backup File (.json)</button>
@@ -409,7 +555,7 @@
     <div class="overview-top">
       <div>
         <h2 id="monthHeading">January 2027</h2>
-        <div class="overview-sub" id="perfectDaysText">0 / 31 Perfect Days • Avg Water: 0.0L</div>
+        <div class="overview-sub" id="perfectDaysText">0/31 Perfect • Avg: 0.0L/day</div>
       </div>
       <div class="score-ring" id="monthPercent">0%</div>
     </div>
@@ -420,10 +566,144 @@
   <div id="daysContainer"></div>
 </div>
 
+<!-- Meal Recipe & Gram Guide Modal -->
+<div class="modal-backdrop" id="mealModal" onclick="if(event.target===this) closeMealModal()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 id="modalTitle">Meal Details</h3>
+      <button class="close-btn" onclick="closeMealModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
 <script>
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const YEAR = 2027;
+
+  // Exact Meal Data from PDF (1700-1800 kcal Vegetarian Plan)
+  const MEAL_PLANS = {
+    b: {
+      title: "🍳 Meal 1: Oats Protein Bowl",
+      shortName: "Oats + Whey",
+      sections: [
+        {
+          heading: "Ingredients (1 Person)",
+          items: [
+            ["Oats", "60 g"],
+            ["Toned milk", "250 ml"],
+            ["Whey protein", "30 g (~1 scoop)"],
+            ["Banana", "1 medium (100–120 g)"],
+            ["Cinnamon powder", "1 g (optional)"],
+            ["Chia seeds", "5 g (optional)"]
+          ]
+        }
+      ],
+      method: "Oats ko milk mein 4–5 minute cook karein. Halka thanda hone dein, phir whey protein mix karein. Upar se banana slices, cinnamon aur chia seeds add karein."
+    },
+    l: {
+      title: "🍛 Meal 2: Paneer, 2 Rotis, Veg & Salad",
+      shortName: "Paneer + 2 Roti",
+      sections: [
+        {
+          heading: "A. Paneer Sabzi",
+          items: [
+            ["Low-fat paneer", "150 g"],
+            ["Onion / Tomato", "40 g / 60 g"],
+            ["Ginger / Garlic / Green chilli", "5 g / 5 g / 3 g"],
+            ["Cooking oil", "5 g (measured)"],
+            ["Turmeric / Chilli / Coriander / Cumin", "1g / 1g / 2g / 1g + Salt"]
+          ]
+        },
+        {
+          heading: "B. Rotis (No Ghee)",
+          items: [
+            ["Whole-wheat atta (dry weight)", "60 g (2 medium rotis)"]
+          ]
+        },
+        {
+          heading: "C. Mixed Vegetable Sabzi",
+          items: [
+            ["Beans / Carrot / Capsicum", "40 g each"],
+            ["Cauliflower / Peas", "50 g / 30 g"],
+            ["Cooking oil", "3 g (measured)"],
+            ["Cumin / Turmeric / Salt", "1 g / 1 g / To taste"]
+          ]
+        },
+        {
+          heading: "D. Fresh Salad",
+          items: [
+            ["Cucumber / Tomato / Onion", "80 g / 50 g / 30 g"],
+            ["Lemon", "10 g"]
+          ]
+        }
+      ],
+      method: "Atta dry weight 60g hi lein aur rotis par ghee na lagayein. Sabzi aur paneer mein total 8g measured oil use karein."
+    },
+    d: {
+      title: "🥗 Meal 3: Soya, Curd, Roti & Veg",
+      shortName: "Soya + Curd",
+      sections: [
+        {
+          heading: "A. Soya Chunks Sabzi",
+          items: [
+            ["Soya chunks (dry weight)", "50 g"],
+            ["Onion / Tomato", "40 g / 60 g"],
+            ["Ginger / Garlic / Green chilli", "5 g / 5 g / 3 g"],
+            ["Cooking oil", "5 g (measured)"],
+            ["Cumin / Turmeric / Chilli / Coriander", "1g / 1g / 1g / 2g + Salt"]
+          ]
+        },
+        {
+          heading: "B. Curd / Greek Yogurt",
+          items: [
+            ["Greek yogurt / High-protein curd", "200 g"],
+            ["Roasted cumin + Black salt", "1 g + pinch (optional)"]
+          ]
+        },
+        {
+          heading: "C. Roti (1–2 Medium)",
+          items: [
+            ["Whole-wheat atta (dry weight)", "30–60 g (no added ghee)"]
+          ]
+        },
+        {
+          heading: "D. Vegetable Sabzi",
+          items: [
+            ["Lauki", "70 g"],
+            ["Beans / Carrot / Capsicum", "40 g each"],
+            ["Cooking oil + Spices", "3 g oil + Cumin/Turmeric/Salt"]
+          ]
+        }
+      ],
+      method: "Soya chunks ko boil karke paani nichod (squeeze) lein. Measured oil mein onion, tomato aur masale bhun kar soya add karein aur 5 min cook karein."
+    }
+  };
+
+  // Base 1-Day Grocery Items from PDF
+  const BASE_GROCERY = [
+    { name: "Oats", qty: 60, unit: "g" },
+    { name: "Toned Milk", qty: 250, unit: "ml" },
+    { name: "Whey Protein", qty: 30, unit: "g" },
+    { name: "Banana", qty: 1, unit: "pc" },
+    { name: "Low-fat Paneer", qty: 150, unit: "g" },
+    { name: "Greek Yogurt/Curd", qty: 200, unit: "g" },
+    { name: "Soya Chunks (dry)", qty: 50, unit: "g" },
+    { name: "Whole-wheat Atta", qty: 105, unit: "g" },
+    { name: "Onion", qty: 110, unit: "g" },
+    { name: "Tomato", qty: 170, unit: "g" },
+    { name: "Cucumber", qty: 80, unit: "g" },
+    { name: "Carrot", qty: 80, unit: "g" },
+    { name: "Beans", qty: 80, unit: "g" },
+    { name: "Capsicum", qty: 80, unit: "g" },
+    { name: "Cauliflower", qty: 50, unit: "g" },
+    { name: "Peas", qty: 30, unit: "g" },
+    { name: "Lauki", qty: 70, unit: "g" },
+    { name: "Ginger + Garlic", qty: 20, unit: "g" },
+    { name: "Cooking Oil", qty: 16, unit: "g" },
+    { name: "Lemon + Chilli", qty: 16, unit: "g" }
+  ];
 
   let currentMonth = 0;
   let data = JSON.parse(localStorage.getItem('dietPro2027')) || {};
@@ -431,14 +711,28 @@
     breakfast: "09:00", lunch: "13:30", water: "17:30", dinner: "20:00"
   };
 
-  // Theme Setup
-  if (localStorage.getItem('dietTheme2027') === 'dark') {
+  const savedTheme = localStorage.getItem('dietTheme2027') || 'dark';
+  if (savedTheme === 'light') {
+    document.body.classList.remove('dark');
+    document.getElementById('themeBtn').innerText = '🌙';
+  } else {
     document.body.classList.add('dark');
     document.getElementById('themeBtn').innerText = '☀️';
   }
 
   function vibrate() {
     if (navigator.vibrate) navigator.vibrate(15);
+  }
+
+  function refreshApp(btn) {
+    vibrate();
+    btn.classList.remove('spin');
+    void btn.offsetWidth;
+    btn.classList.add('spin');
+    data = JSON.parse(localStorage.getItem('dietPro2027')) || {};
+    updateStreak();
+    renderTabs();
+    renderMonth();
   }
 
   function toggleTheme() {
@@ -449,10 +743,51 @@
   }
 
   function toggleDrawer(id) {
-    ['notifDrawer', 'backupDrawer'].forEach(d => {
+    ['groceryDrawer', 'notifDrawer', 'backupDrawer'].forEach(d => {
       if (d !== id) document.getElementById(d).classList.remove('open');
     });
     document.getElementById(id).classList.toggle('open');
+  }
+
+  function formatWeight(qty, unit) {
+    if (unit === 'g' && qty >= 1000) return `${(qty / 1000).toFixed(2)} kg`;
+    if (unit === 'ml' && qty >= 1000) return `${(qty / 1000).toFixed(2)} L`;
+    return `${qty} ${unit}`;
+  }
+
+  function renderGrocery(days, btnEl) {
+    if (btnEl) {
+      document.querySelectorAll('.groc-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+    }
+    const grid = document.getElementById('groceryGrid');
+    grid.innerHTML = BASE_GROCERY.map(item => `
+      <div class="groc-item">
+        <span>${item.name}</span>
+        <span class="groc-qty">${formatWeight(item.qty * days, item.unit)}</span>
+      </div>
+    `).join('');
+  }
+
+  function openMealModal(mealKey) {
+    vibrate();
+    const plan = MEAL_PLANS[mealKey];
+    document.getElementById('modalTitle').innerText = plan.title;
+    let html = '';
+    plan.sections.forEach(sec => {
+      html += `<div class="sec-title">${sec.heading}</div><table class="ing-table">`;
+      sec.items.forEach(([ing, qty]) => {
+        html += `<tr><td>${ing}</td><td>${qty}</td></tr>`;
+      });
+      html += `</table>`;
+    });
+    html += `<div class="method-box"><b>Preparation:</b> ${plan.method}</div>`;
+    document.getElementById('modalBody').innerHTML = html;
+    document.getElementById('mealModal').classList.add('open');
+  }
+
+  function closeMealModal() {
+    document.getElementById('mealModal').classList.remove('open');
   }
 
   function save() {
@@ -462,11 +797,10 @@
 
   function getRec(m, d) {
     const k = `${m}-${d}`;
-    if (!data[k]) data[k] = { glasses: 0, b: false, l: false, d: false, cheat: false, weight: "", note: "" };
+    if (!data[k]) data[k] = { glasses: 0, b: false, l: false, d: false, weight: "", note: "" };
     return data[k];
   }
 
-  // Tap 1 to 8 glasses (each = 500ml -> 8 = 4.0L)
   function setGlasses(day, glassNum) {
     vibrate();
     const rec = getRec(currentMonth, day);
@@ -479,14 +813,6 @@
     vibrate();
     const rec = getRec(currentMonth, day);
     rec[key] = !rec[key];
-    save();
-    renderMonth();
-  }
-
-  function toggleCheat(day) {
-    vibrate();
-    const rec = getRec(currentMonth, day);
-    rec.cheat = !rec.cheat;
     save();
     renderMonth();
   }
@@ -522,7 +848,7 @@
         }
       }
     }
-    document.getElementById('streakBadge').innerText = `🔥 ${maxStreak}d Best Streak`;
+    document.getElementById('streakBadge').innerText = `🔥 ${maxStreak}d`;
   }
 
   function renderTabs() {
@@ -555,19 +881,16 @@
       const isPerfect = score === 4;
       if (isPerfect) perfectDays++;
 
-      // Heatmap dot class
       let dotClass = '';
-      if (rec.cheat) dotClass = 'cheat';
-      else if (score === 4) dotClass = 'lvl-3';
+      if (score === 4) dotClass = 'lvl-3';
       else if (score >= 2) dotClass = 'lvl-2';
       else if (score === 1) dotClass = 'lvl-1';
 
       heatmapHtml += `<div class="heat-dot ${dotClass}" onclick="scrollToDay(${day})">${day}</div>`;
 
-      // 8 Glasses slots
       let glassesHtml = '';
       for (let g = 1; g <= 8; g++) {
-        glassesHtml += `<div class="glass-slot ${g <= rec.glasses ? 'filled' : ''}" onclick="setGlasses(${day}, ${g})">${g * 0.5}L</div>`;
+        glassesHtml += `<div class="glass-slot ${g <= rec.glasses ? 'filled' : ''}" onclick="setGlasses(${day}, ${g})">${(g * 0.5).toFixed(1)}L</div>`;
       }
 
       cardsHtml += `
@@ -577,54 +900,61 @@
               <span class="date-title">${day} ${MONTHS[currentMonth].slice(0,3)}</span>
               <span class="date-sub">${dayName}</span>
             </div>
-            <div class="day-badges">
-              <button class="cheat-toggle ${rec.cheat ? 'active' : ''}" onclick="toggleCheat(${day})">🍕 Cheat</button>
-              <span class="status-pill">${isPerfect ? '✅ 100%' : `${score}/4`}</span>
-            </div>
+            <span class="status-pill">${isPerfect ? '✅ 100% Done' : `${score}/4 Tasks`}</span>
           </div>
 
           <div class="water-section">
             <div class="water-top">
-              <span>💧 Water Goal: ${liters.toFixed(1)} / 4.0 L</span>
-              <span>${waterDone ? 'Target Hit! 🎉' : `${8 - rec.glasses} glasses left`}</span>
+              <span>💧 Water: ${liters.toFixed(1)} / 4.0 L</span>
+              <span>${waterDone ? 'Target Hit! 🎉' : `${8 - rec.glasses} left`}</span>
             </div>
-            <div class="glasses-row">${glassesHtml}</div>
+            <div class="glasses-grid">${glassesHtml}</div>
           </div>
 
           <div class="meals-row">
-            <div class="meal-tile ${rec.b ? 'done' : ''}" onclick="toggleMeal(${day}, 'b')">
-              <span class="meal-emoji">🍳</span>
-              <span class="meal-name">Breakfast</span>
-              <span class="meal-state">${rec.b ? '✓ Done' : 'Tap'}</span>
+            <div class="meal-card ${rec.b ? 'done' : ''}">
+              <div class="meal-tap-area" onclick="toggleMeal(${day}, 'b')">
+                <span class="meal-emoji">🍳</span>
+                <span class="meal-name">Breakfast</span>
+                <span class="meal-dish">${rec.b ? '✓ Oats + Whey' : 'Oats + Whey'}</span>
+              </div>
+              <button class="recipe-pill" onclick="openMealModal('b')">📋 Grams</button>
             </div>
-            <div class="meal-tile ${rec.l ? 'done' : ''}" onclick="toggleMeal(${day}, 'l')">
-              <span class="meal-emoji">🍛</span>
-              <span class="meal-name">Lunch</span>
-              <span class="meal-state">${rec.l ? '✓ Done' : 'Tap'}</span>
+
+            <div class="meal-card ${rec.l ? 'done' : ''}">
+              <div class="meal-tap-area" onclick="toggleMeal(${day}, 'l')">
+                <span class="meal-emoji">🍛</span>
+                <span class="meal-name">Lunch</span>
+                <span class="meal-dish">${rec.l ? '✓ Paneer + 2 Roti' : 'Paneer + 2 Roti'}</span>
+              </div>
+              <button class="recipe-pill" onclick="openMealModal('l')">📋 Grams</button>
             </div>
-            <div class="meal-tile ${rec.d ? 'done' : ''}" onclick="toggleMeal(${day}, 'd')">
-              <span class="meal-emoji">🥗</span>
-              <span class="meal-name">Dinner</span>
-              <span class="meal-state">${rec.d ? '✓ Done' : 'Tap'}</span>
+
+            <div class="meal-card ${rec.d ? 'done' : ''}">
+              <div class="meal-tap-area" onclick="toggleMeal(${day}, 'd')">
+                <span class="meal-emoji">🥗</span>
+                <span class="meal-name">Dinner</span>
+                <span class="meal-dish">${rec.d ? '✓ Soya + Curd' : 'Soya + Curd'}</span>
+              </div>
+              <button class="recipe-pill" onclick="openMealModal('d')">📋 Grams</button>
             </div>
           </div>
 
           <div class="note-row">
-            <input type="text" class="mini-input w-input" placeholder="⚖️ Wt (kg)" value="${rec.weight || ''}" onchange="updateMeta(${day}, 'weight', this.value)">
-            <input type="text" class="mini-input n-input" placeholder="📝 Meal note (e.g. Oats, Paneer, Roti)..." value="${rec.note || ''}" onchange="updateMeta(${day}, 'note', this.value)">
+            <input type="text" class="mini-input" placeholder="⚖️ Wt (kg)" value="${rec.weight || ''}" onchange="updateMeta(${day}, 'weight', this.value)">
+            <input type="text" class="mini-input" placeholder="📝 Note (e.g. 1 or 2 dinner roti)..." value="${rec.note || ''}" onchange="updateMeta(${day}, 'note', this.value)">
           </div>
         </div>
       `;
     }
 
     const avgWater = (totalLiters / daysInMonth).toFixed(1);
-    document.getElementById('perfectDaysText').innerText = `${perfectDays}/${daysInMonth} Perfect Days • Avg: ${avgWater}L/day`;
+    document.getElementById('perfectDaysText').innerText = `${perfectDays}/${daysInMonth} Perfect • Avg: ${avgWater}L/day`;
     document.getElementById('monthPercent').innerText = `${Math.round((earnedPoints / totalPoints) * 100)}%`;
     document.getElementById('monthHeatmap').innerHTML = heatmapHtml;
     document.getElementById('daysContainer').innerHTML = cardsHtml;
   }
 
-  // Reminders & Calendar Sync
   function saveTimes() {
     times = {
       breakfast: document.getElementById('t-breakfast').value,
@@ -646,10 +976,10 @@
   function downloadIOSCalendar() {
     const fmt = (t) => t.replace(':', '') + '00';
     const events = [
-      { title: "🍳 Diet: Breakfast & Tick", time: times.breakfast },
-      { title: "🍛 Diet: Lunch & Tick", time: times.lunch },
-      { title: "💧 Diet: 4L Water Check", time: times.water },
-      { title: "🥗 Diet: Dinner & Tick", time: times.dinner }
+      { title: "🍳 Breakfast: Oats Protein Bowl (60g Oats + 30g Whey)", time: times.breakfast },
+      { title: "🍛 Lunch: 150g Paneer + 2 Rotis + Sabzi + Salad", time: times.lunch },
+      { title: "💧 4L Water Target Check", time: times.water },
+      { title: "🥗 Dinner: 50g Soya Chunks + 200g Curd + Roti + Veg", time: times.dinner }
     ];
     let ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//2027 Diet Pro//EN"];
     events.forEach((ev, i) => {
@@ -667,11 +997,10 @@
     ics.push("END:VCALENDAR");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics.join("\r\n")], { type: "text/calendar" }));
-    a.download = "2027-Diet-Pro-Alerts.ics";
+    a.download = "2027-1750kcal-Diet-Alerts.ics";
     a.click();
   }
 
-  // Backup & Restore
   function exportBackup() {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
@@ -702,6 +1031,7 @@
   document.getElementById('t-lunch').value = times.lunch;
   document.getElementById('t-water').value = times.water;
   document.getElementById('t-dinner').value = times.dinner;
+  renderGrocery(1, null);
   updateStreak();
   renderTabs();
   renderMonth();
