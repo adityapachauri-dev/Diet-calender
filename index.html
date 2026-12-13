@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>2027 Diet & 4L Water</title>
+
+<!-- iOS App Compatibility Tags -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="2027 Diet">
+<meta name="theme-color" content="#16a34a">
+
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --blue: #0284c7;
+    --blue-bg: #e0f2fe;
+    --border: #e2e8f0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+
+  /* Sticky Top Header */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .header-top h1 {
+    font-size: 1.15rem;
+    margin: 0;
+    font-weight: 700;
+  }
+  .icon-btn {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .icon-btn.active-notif {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: #86efac;
+  }
+
+  /* Horizontal Swipeable Month Pills */
+  .month-scroller {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .month-scroller::-webkit-scrollbar { display: none; }
+  .month-pill {
+    flex: 0 0 auto;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .month-pill.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  /* Monthly Progress Summary Card */
+  .summary-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .summary-card h2 { margin: 0 0 4px 0; font-size: 1.15rem; }
+  .summary-sub { font-size: 0.8rem; color: var(--muted); }
+  .badge-score {
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+  }
+
+  /* Notification Setup Drawer */
+  .notif-panel {
+    display: none;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }
+  .notif-panel.open { display: block; }
+  .notif-panel h3 { margin: 0 0 10px 0; font-size: 1rem; }
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.88rem;
+  }
+  .time-row input[type="time"] {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.85rem;
+    background: #f8fafc;
+  }
+  .btn-block {
+    width: 100%;
+    padding: 11px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-blue { background: var(--blue-bg); color: var(--blue); }
+
+  /* Mobile Day Cards List */
+  .day-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    transition: 0.2s;
+  }
+  .day-card.complete {
+    border-color: #86efac;
+    background: #f7fee7;
+  }
+  .day-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .day-date {
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+  .day-name {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 0.85rem;
+    margin-left: 6px;
+  }
+  .day-status {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: var(--muted);
+  }
+  .day-card.complete .day-status {
+    background: var(--green-bg);
+    color: var(--green);
+  }
+
+  /* 4L Water Bar */
+  .water-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .water-box.water-done {
+    background: var(--blue-bg);
+    border-color: #7dd3fc;
+  }
+  .water-info {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+  .water-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .w-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid #bae6fd;
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .w-full-btn {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: none;
+    background: var(--blue);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* 3 Meals Grid */
+  .meals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .meal-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+  }
+  .meal-btn.checked {
+    background: var(--green-bg);
+    border-color: #86efac;
+    color: #14532d;
+  }
+  .meal-icon { font-size: 1.15rem; margin-bottom: 3px; }
+  .meal-label { font-size: 0.78rem; font-weight: 600; }
+  .meal-check { font-size: 0.7rem; margin-top: 2px; color: var(--muted); }
+  .meal-btn.checked .meal-check { color: var(--green); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="header-top">
+    <h1>🥗 2027 Diet & 4L Water</h1>
+    <button class="icon-btn" id="notifToggleBtn" onclick="toggleNotifPanel()">🔔 Reminders</button>
+  </div>
+  <div class="month-scroller" id="monthTabs"></div>
+</div>
+
+<div class="container">
+  <!-- Notification & iOS Calendar Sync Panel -->
+  <div class="notif-panel" id="notifPanel">
+    <h3>⏰ Daily Meal & Water Reminders</h3>
+    <div class="time-row">
+      <span>🍳 Breakfast Alert</span>
+      <input type="time" id="t-breakfast" value="09:00" onchange="saveTimes()">
+    </div>
+    <div class="time-row">
+      <span>🍛 Lunch Alert</span>
+      <input type="time" id="t-lunch" value="13:30" onchange="saveTimes()">
+    </div>
+    <div class="time-row">
+      <span>🥗 Dinner Alert</span>
+      <input type="time" id="t-dinner" value="20:00" onchange="saveTimes()">
+    </div>
+    <div class="time-row">
+      <span>💧 4L Water Check</span>
+      <input type="time" id="t-water" value="17:00" onchange="saveTimes()">
+    </div>
+
+    <button class="btn-block btn-green" onclick="enableWebNotifications()">Enable App Alerts (While Open)</button>
+    <button class="btn-block btn-blue" onclick="downloadIOSCalendar()">📅 Sync Daily Alerts to iPhone Calendar (.ics)</button>
+    <p style="font-size:0.74rem; color:var(--muted); margin:8px 0 0 0; line-height:1.4;">
+      <b>iPhone Tip:</b> Safari mein <b>Share (⬆️) → Add to Home Screen</b> karein. Background alerts ke liye upar wale blue button se iPhone Calendar mein daily alarms add karein.
+    </p>
+  </div>
+
+  <!-- Monthly Stats -->
+  <div class="summary-card">
+    <div>
+      <h2 id="monthHeading">January 2027</h2>
+      <div class="summary-sub" id="perfectDaysText">0 / 31 Perfect Days</div>
+    </div>
+    <div class="badge-score" id="monthPercent">0%</div>
+  </div>
+
+  <!-- Daily Cards -->
+  <div id="daysContainer"></div>
+</div>
+
+<script>
+  const MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+  const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const YEAR = 2027;
+
+  let currentMonth = 0; // Jan 2027
+  // Data format: { "0-1": { water: 4.0, b: true, l: false, d: false } }
+  let trackerData = JSON.parse(localStorage.getItem('diet2027Mobile')) || {};
+  let reminderTimes = JSON.parse(localStorage.getItem('dietTimes2027')) || {
+    breakfast: "09:00",
+    lunch: "13:30",
+    dinner: "20:00",
+    water: "17:00"
+  };
+
+  function saveAll() {
+    localStorage.setItem('diet2027Mobile', JSON.stringify(trackerData));
+  }
+
+  function saveTimes() {
+    reminderTimes = {
+      breakfast: document.getElementById('t-breakfast').value,
+      lunch: document.getElementById('t-lunch').value,
+      dinner: document.getElementById('t-dinner').value,
+      water: document.getElementById('t-water').value
+    };
+    localStorage.setItem('dietTimes2027', JSON.stringify(reminderTimes));
+  }
+
+  function loadTimesUI() {
+    document.getElementById('t-breakfast').value = reminderTimes.breakfast;
+    document.getElementById('t-lunch').value = reminderTimes.lunch;
+    document.getElementById('t-dinner').value = reminderTimes.dinner;
+    document.getElementById('t-water').value = reminderTimes.water;
+  }
+
+  function toggleNotifPanel() {
+    document.getElementById('notifPanel').classList.toggle('open');
+  }
+
+  function getDayRecord(m, d) {
+    const key = `${m}-${d}`;
+    if (!trackerData[key]) {
+      trackerData[key] = { water: 0, b: false, l: false, d: false };
+    }
+    return trackerData[key];
+  }
+
+  function updateWater(day, delta) {
+    const rec = getDayRecord(currentMonth, day);
+    rec.water = Math.max(0, Math.min(4.0, +(rec.water + delta).toFixed(1)));
+    saveAll();
+    renderMonth();
+  }
+
+  function setFullWater(day) {
+    const rec = getDayRecord(currentMonth, day);
+    rec.water = rec.water >= 4.0 ? 0 : 4.0;
+    saveAll();
+    renderMonth();
+  }
+
+  function toggleMeal(day, mealKey) {
+    const rec = getDayRecord(currentMonth, day);
+    rec[mealKey] = !rec[mealKey];
+    saveAll();
+    renderMonth();
+  }
+
+  function selectMonth(mIdx) {
+    currentMonth = mIdx;
+    renderTabs();
+    renderMonth();
+  }
+
+  function renderTabs() {
+    const container = document.getElementById('monthTabs');
+    container.innerHTML = MONTHS.map((m, idx) => `
+      <button class="month-pill ${idx === currentMonth ? 'active' : ''}" onclick="selectMonth(${idx})">
+        ${m}
+      </button>
+    `).join('');
+  }
+
+  function renderMonth() {
+    const daysInMonth = new Date(YEAR, currentMonth + 1, 0).getDate();
+    document.getElementById('monthHeading').innerText = `${MONTHS[currentMonth]} ${YEAR}`;
+
+    let totalTasks = daysInMonth * 4; // Water + B + L + D
+    let completedTasks = 0;
+    let perfectDays = 0;
+    let html = '';
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateObj = new Date(YEAR, currentMonth, day);
+      const dayName = DAYS[dateObj.getDay()];
+      const rec = getDayRecord(currentMonth, day);
+
+      const waterDone = rec.water >= 4.0;
+      const doneCount = (waterDone ? 1 : 0) + (rec.b ? 1 : 0) + (rec.l ? 1 : 0) + (rec.d ? 1 : 0);
+      completedTasks += doneCount;
+      const isComplete = doneCount === 4;
+      if (isComplete) perfectDays++;
+
+      html += `
+        <div class="day-card ${isComplete ? 'complete' : ''}">
+          <div class="day-top">
+            <div>
+              <span class="day-date">${day} ${MONTHS[currentMonth].slice(0,3)}</span>
+              <span class="day-name">${dayName}</span>
+            </div>
+            <div class="day-status">${isComplete ? '✅ 4/4 Done' : `${doneCount}/4 Tasks`}</div>
+          </div>
+
+          <!-- 4L Water Tracker -->
+          <div class="water-box ${waterDone ? 'water-done' : ''}">
+            <div class="water-info">💧 Water: ${rec.water.toFixed(1)} / 4.0 L</div>
+            <div class="water-controls">
+              <button class="w-btn" onclick="updateWater(${day}, -0.5)">−</button>
+              <button class="w-btn" onclick="updateWater(${day}, 0.5)">+</button>
+              <button class="w-full-btn" onclick="setFullWater(${day})">${waterDone ? '✓ 4L' : 'Full 4L'}</button>
+            </div>
+          </div>
+
+          <!-- Breakfast, Lunch, Dinner -->
+          <div class="meals-grid">
+            <div class="meal-btn ${rec.b ? 'checked' : ''}" onclick="toggleMeal(${day}, 'b')">
+              <span class="meal-icon">🍳</span>
+              <span class="meal-label">Breakfast</span>
+              <span class="meal-check">${rec.b ? '✓ Done' : 'Tap to tick'}</span>
+            </div>
+            <div class="meal-btn ${rec.l ? 'checked' : ''}" onclick="toggleMeal(${day}, 'l')">
+              <span class="meal-icon">🍛</span>
+              <span class="meal-label">Lunch</span>
+              <span class="meal-check">${rec.l ? '✓ Done' : 'Tap to tick'}</span>
+            </div>
+            <div class="meal-btn ${rec.d ? 'checked' : ''}" onclick="toggleMeal(${day}, 'd')">
+              <span class="meal-icon">🥗</span>
+              <span class="meal-label">Dinner</span>
+              <span class="meal-check">${rec.d ? '✓ Done' : 'Tap to tick'}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('daysContainer').innerHTML = html;
+    document.getElementById('perfectDaysText').innerText = `${perfectDays} / ${daysInMonth} Perfect Days`;
+    document.getElementById('monthPercent').innerText = `${Math.round((completedTasks / totalTasks) * 100)}%`;
+  }
+
+  // Web Notification Permission & Checker
+  async function enableWebNotifications() {
+    if (!("Notification" in window)) {
+      alert("Aapka browser direct web notifications support nahi karta. Neeche 'Sync to iPhone Calendar' button use karein.");
+      return;
+    }
+    const perm = await Notification.requestPermission();
+    if (perm === "granted") {
+      document.getElementById('notifToggleBtn').classList.add('active-notif');
+      new Notification("2027 Diet Tracker Active ✅", {
+        body: "Aapke Breakfast, Lunch, Dinner aur 4L Water alerts set ho gaye hain!"
+      });
+    } else {
+      alert("Notification permission block hai. iPhone par Safari Settings se allow karein ya Calendar Sync (.ics) use karein.");
+    }
+  }
+
+  // Background check every 30s while app is open
+  let lastNotifiedMinute = "";
+  setInterval(() => {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const currentHM = `${hh}:${mm}`;
+    if (currentHM === lastNotifiedMinute) return;
+
+    if (currentHM === reminderTimes.breakfast) {
+      new Notification("🍳 Breakfast Time!", { body: "Apna healthy breakfast karein aur calendar mein tick karein." });
+      lastNotifiedMinute = currentHM;
+    } else if (currentHM === reminderTimes.lunch) {
+      new Notification("🍛 Lunch Time!", { body: "Lunch complete karke diet tracker update karein." });
+      lastNotifiedMinute = currentHM;
+    } else if (currentHM === reminderTimes.dinner) {
+      new Notification("🥗 Dinner Time!", { body: "Light dinner time! Khane ke baad tick zaroor karein." });
+      lastNotifiedMinute = currentHM;
+    } else if (currentHM === reminderTimes.water) {
+      new Notification("💧 4L Water Check!", { body: "Check karein aaj aapka 4 Litre paani poora hua ya nahi." });
+      lastNotifiedMinute = currentHM;
+    }
+  }, 30000);
+
+  // Generate Native iOS Calendar (.ics) with 4 Daily Recurring Alarms for 2027
+  function downloadIOSCalendar() {
+    const pad = (n) => String(n).padStart(2, '0');
+    const formatTime = (t) => t.replace(':', '') + '00';
+
+    const events = [
+      { title: "🍳 Diet: Breakfast & Tick", time: reminderTimes.breakfast },
+      { title: "🍛 Diet: Lunch & Tick", time: reminderTimes.lunch },
+      { title: "💧 Diet: 4L Water Target Check", time: reminderTimes.water },
+      { title: "🥗 Diet: Dinner & Tick", time: reminderTimes.dinner }
+    ];
+
+    let ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//2027 Diet Tracker//EN",
+      "CALSCALE:GREGORIAN"
+    ];
+
+    events.forEach((ev, idx) => {
+      const tStr = formatTime(ev.time);
+      ics.push(
+        "BEGIN:VEVENT",
+        `UID:diet2027-${idx}-${Date.now()}@diettracker.app`,
+        `DTSTAMP:20270101T000000Z`,
+        `DTSTART:20270101T${tStr}`,
+        `RRULE:FREQ=DAILY;UNTIL=20271231T235959Z`,
+        `SUMMARY:${ev.title}`,
+        "BEGIN:VALARM",
+        "TRIGGER:-PT0M",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:${ev.title}`,
+        "END:VALARM",
+        "END:VEVENT"
+      );
+    });
+
+    ics.push("END:VCALENDAR");
+    const blob = new Blob([ics.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "2027-Diet-Reminders.ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  // Init
+  loadTimesUI();
+  renderTabs();
+  renderMonth();
+</script>
+</body>
+</html>
